@@ -1,4 +1,5 @@
 import {
+  addMonths,
   eachDayOfInterval,
   endOfMonth,
   endOfWeek,
@@ -6,7 +7,9 @@ import {
   isSameMonth,
   startOfMonth,
   startOfWeek,
+  subMonths,
 } from "date-fns";
+import Link from "next/link";
 
 type Props = {
   params: Promise<{ year: string; month: string }>;
@@ -23,13 +26,25 @@ export default async function MonthPage({ params }: Props) {
   });
 
   const weekdays = ["日", "月", "火", "水", "木", "金", "土"];
+  const prevMonth = subMonths(firstDay, 1);
+  const nextMonth = addMonths(firstDay, 1);
 
   return (
     <div className="p-4">
-      <h1 className="mb-4 text-2xl">
-        {year}年{month}月
-      </h1>
+      <div className="mb-4 flex items-center gap-4">
+        <Link
+          href={`/month/${format(prevMonth, "yyyy/M")}`}
+          className="text-blue-500 rounded border px-3 py-1"
+        ></Link>
+        <h1 className="text-2xl">
+          {year}年{month}月
+        </h1>
 
+        <Link
+          href={`/month/${format(nextMonth, "yyyy/M")}`}
+          className="text-blue-500 rounded border px-3 py-1"
+        ></Link>
+      </div>
       <div className="grid grid-cols-7">
         {/* ↓ 追加：曜日の見出し */}
         {weekdays.map((weekday) => (
