@@ -3,6 +3,7 @@ import {
   eachDayOfInterval,
   endOfMonth,
   endOfWeek,
+  isToday,
   format,
   isSameMonth,
   startOfMonth,
@@ -35,7 +36,9 @@ export default async function MonthPage({ params }: Props) {
         <Link
           href={`/month/${format(prevMonth, "yyyy/M")}`}
           className="text-blue-500 rounded border px-3 py-1"
-        ></Link>
+        >
+          ＜
+        </Link>
         <h1 className="text-2xl">
           {year}年{month}月
         </h1>
@@ -43,7 +46,9 @@ export default async function MonthPage({ params }: Props) {
         <Link
           href={`/month/${format(nextMonth, "yyyy/M")}`}
           className="text-blue-500 rounded border px-3 py-1"
-        ></Link>
+        >
+          ＞
+        </Link>
       </div>
       <div className="grid grid-cols-7">
         {/* ↓ 追加：曜日の見出し */}
@@ -60,7 +65,15 @@ export default async function MonthPage({ params }: Props) {
               isSameMonth(day, firstDay) ? "" : "text-gray-400"
             }`}
           >
-            {format(day, "d")}
+            <span
+              className={
+                isToday(day)
+                  ? "inline-flex h-7 w-7 items-center justify-center rounded-full bg-blue-600 text-white"
+                  : ""
+              }
+            >
+              {format(day, "d")}
+            </span>
           </div>
         ))}
       </div>
