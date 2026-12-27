@@ -29,6 +29,7 @@ export default async function MonthPage({ params }: Props) {
   const weekdays = ["日", "月", "火", "水", "木", "金", "土"];
   const prevMonth = subMonths(firstDay, 1);
   const nextMonth = addMonths(firstDay, 1);
+  const weekTarget = isSameMonth(new Date(), firstDay) ? new Date() : firstDay;
 
   return (
     <div className="p-4">
@@ -49,6 +50,18 @@ export default async function MonthPage({ params }: Props) {
         >
           ＞
         </Link>
+
+        <div className="ml-auto flex gap-2">
+          <span className="rounded border bg-blue-600 px-3 py-1 text-white">
+            月
+          </span>
+          <Link
+            href={`/week/${format(weekTarget, "yyyy/M/d")}`}
+            className="rounded border px-3 py-1 text-blue-500"
+          >
+            週
+          </Link>
+        </div>
       </div>
       <div className="grid grid-cols-7">
         {/* ↓ 追加：曜日の見出し */}
