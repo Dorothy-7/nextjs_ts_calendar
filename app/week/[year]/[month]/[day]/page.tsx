@@ -4,7 +4,6 @@ import {
   endOfWeek,
   format,
   isToday,
-  isSameWeek,
   startOfWeek,
   subWeeks,
 } from "date-fns";
@@ -44,6 +43,18 @@ export default async function WeekPage({ params }: Props) {
         >
           ＞
         </Link>
+
+        <div className="ml-auto flex gap-2">
+          <Link
+            href={`/month/${format(baseDay, "yyyy/M")}`}
+            className="rounded border px-3 py-1 text-blue-500"
+          >
+            月
+          </Link>
+          <span className="rounded border bg-blue-600 px-3 py-1 text-white">
+            週
+          </span>
+        </div>
       </div>
 
       <div className="grid grid-cols-7">
