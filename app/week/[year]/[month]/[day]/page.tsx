@@ -8,6 +8,7 @@ import {
   subWeeks,
 } from "date-fns";
 import Link from "next/link";
+import DayCell from "@/app/components/DayCell";
 
 type Props = {
   params: Promise<{ year: string; month: string; day: string }>;
@@ -59,20 +60,13 @@ export default async function WeekPage({ params }: Props) {
 
       <div className="grid grid-cols-7">
         {days.map((date, index) => (
-          <div key={date.toISOString()} className="h-96 border p-1">
-            <div className="text-center text-sm">{weekdays[index]}</div>
-            <div className="text-center">
-              <span
-                className={
-                  isToday(date)
-                    ? "inline-flex h-7 w-7 items-center justify-center rounded-full bg-blue-600 text-white"
-                    : ""
-                }
-              >
-                {format(date, "d")}
-              </span>
-            </div>
-          </div>
+          <DayCell
+            key={date.toISOString()}
+            date={format(date, "yyyy-MM-dd")}
+            isToday={isToday(date)}
+            view="week"
+            weekday={weekdays[index]}
+          />
         ))}
       </div>
     </div>

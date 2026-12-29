@@ -11,6 +11,7 @@ import {
   subMonths,
 } from "date-fns";
 import Link from "next/link";
+import DayCell from "@/app/components/DayCell";
 
 type Props = {
   params: Promise<{ year: string; month: string }>;
@@ -64,30 +65,19 @@ export default async function MonthPage({ params }: Props) {
         </div>
       </div>
       <div className="grid grid-cols-7">
-        {/* ↓ 追加：曜日の見出し */}
         {weekdays.map((weekday) => (
           <div key={weekday} className="border p-1 text-center text-sm">
             {weekday}
           </div>
         ))}
-        {/* ↓ 変更：className を書き換え */}
         {days.map((day) => (
-          <div
+          <DayCell
             key={day.toISOString()}
-            className={`h-24 border p-1 ${
-              isSameMonth(day, firstDay) ? "" : "text-gray-400"
-            }`}
-          >
-            <span
-              className={
-                isToday(day)
-                  ? "inline-flex h-7 w-7 items-center justify-center rounded-full bg-blue-600 text-white"
-                  : ""
-              }
-            >
-              {format(day, "d")}
-            </span>
-          </div>
+            date={format(day, "yyyy-MM-dd")}
+            isToday={isToday(day)}
+            isOtherMonth={!isSameMonth(day, firstDay)}
+            view="month"
+          />
         ))}
       </div>
     </div>
