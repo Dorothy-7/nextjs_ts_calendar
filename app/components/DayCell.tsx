@@ -2,7 +2,7 @@
 
 import { format, parseISO } from "date-fns";
 import { useState } from "react";
-import { useEvents } from "../EventsProvider";
+import { type CalendarEvent, useEvents } from "../EventsProvider";
 import EventModal from "./EventModal";
 
 type Props = {
@@ -22,6 +22,7 @@ export default function DayCell({
 }: Props) {
   const { events } = useEvents();
   const [isModalOpen, setIsModalOpen] = useState(false);
+  const [editingEvent, setEditingEvent] = useState<CalendarEvent | null>(null);
   const dayEvents = events.filter((event) => event.date === date);
   return (
     <div
@@ -49,19 +50,25 @@ export default function DayCell({
         </span>
       </div>
 
-      <ul className="mt-1 space-y-1">
+      <ul className="relative mt-1 space-y-1">
         {dayEvents.map((event) => (
-          <li
-            key={event.id}
-            className="truncate rounded bg-blue-100 px-1 text-sm text-blue-900"
-          >
-            {event.title}
+          <li key={event.id}>
+            <button
+              type="button"
+              onClick={() => setEditingEvent(event)}
+              className="block w-full truncate rounded bg-blue-100 px-1 text-left text-sm text-blue-900"
+            >
+              {event.title}
+            </button>
           </li>
         ))}
       </ul>
-
-      {isModalOpen && (
-        <EventModal date={date} onClose={() => setIsModalOpen(false)} />
+      {editingEvent && (
+        <EventModal
+          date={date}
+          event={editingEvent}
+          onClose={() => setEditingEvent(null)}
+        />
       )}
     </div>
   );

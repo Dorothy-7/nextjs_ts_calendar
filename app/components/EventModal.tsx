@@ -15,7 +15,7 @@ export default function EventModal({ date, onClose, event }: Props) {
   const [title, setTitle] = useState(event ? event.title : "");
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-amber-300/40 ">
+    <div className="fixed inset-0 z-50 flex items-center justify-center bg-amber-300/40">
       <form
         onSubmit={(e) => {
           e.preventDefault();
