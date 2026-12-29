@@ -26,7 +26,7 @@ export default function DayCell({
   const dayEvents = events.filter((event) => event.date === date);
   return (
     <div
-      className={`relative border p-1 ${view === "month" ? "h-24" : "h-96"} ${
+      className={`relative border p-1 ${view === "month" ? "h-24" : "min-h-96"} ${
         isOtherMonth ? "text-gray-400" : ""
       }`}
     >

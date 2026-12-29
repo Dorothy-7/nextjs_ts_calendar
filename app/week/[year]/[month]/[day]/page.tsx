@@ -7,6 +7,7 @@ import {
   subWeeks,
 } from "date-fns";
 import Link from "next/link";
+import { notFound } from "next/navigation";
 import DayCell from "@/app/components/DayCell";
 import { getTodayString } from "@/app/lib/today";
 export const dynamic = "force-dynamic";
@@ -17,8 +18,18 @@ type Props = {
 
 export default async function WeekPage({ params }: Props) {
   const { year, month, day } = await params;
-
-  const baseDay = new Date(Number(year), Number(month) - 1, Number(day));
+  const yearNum = Number(year);
+  const monthNum = Number(month);
+  const dayNum = Number(day);
+  const baseDay = new Date(yearNum, monthNum - 1, dayNum);
+  if (
+    !/^\d{4}$/.test(year) ||
+    !/^\d{1,2}$/.test(month) ||
+    !/^\d{1,2}$/.test(day) ||
+    format(baseDay, "yyyy/M/d") !== `${yearNum}/${monthNum}/${dayNum}`
+  ) {
+    notFound();
+  }
 
   const days = eachDayOfInterval({
     start: startOfWeek(baseDay),

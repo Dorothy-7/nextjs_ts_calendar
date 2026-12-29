@@ -11,6 +11,7 @@ import {
   subMonths,
 } from "date-fns";
 import Link from "next/link";
+import { notFound } from "next/navigation";
 import DayCell from "@/app/components/DayCell";
 import { getTodayString } from "@/app/lib/today";
 export const dynamic = "force-dynamic";
@@ -21,8 +22,19 @@ type Props = {
 
 export default async function MonthPage({ params }: Props) {
   const { year, month } = await params;
+  const yearNum = Number(year);
+  const monthNum = Number(month);
 
-  const firstDay = new Date(Number(year), Number(month) - 1, 1);
+  if (
+    !/^\d{4}$/.test(year) ||
+    !/^\d{1,2}$/.test(month) ||
+    monthNum < 1 ||
+    monthNum > 12
+  ) {
+    notFound();
+  }
+
+  const firstDay = new Date(yearNum, monthNum - 1, 1);
 
   const days = eachDayOfInterval({
     start: startOfWeek(startOfMonth(firstDay)),
@@ -46,7 +58,7 @@ export default async function MonthPage({ params }: Props) {
           ＜
         </Link>
         <h1 className="text-2xl">
-          {year}年{month}月
+          {yearNum}年{monthNum}月
         </h1>
 
         <Link
