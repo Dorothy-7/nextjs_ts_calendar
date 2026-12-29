@@ -63,6 +63,9 @@ export default function DayCell({
           </li>
         ))}
       </ul>
+      {isModalOpen && (
+        <EventModal date={date} onClose={() => setIsModalOpen(false)} />
+      )}
       {editingEvent && (
         <EventModal
           date={date}
