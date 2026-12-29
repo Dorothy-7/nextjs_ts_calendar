@@ -3,12 +3,13 @@ import {
   eachDayOfInterval,
   endOfWeek,
   format,
-  isToday,
   startOfWeek,
   subWeeks,
 } from "date-fns";
 import Link from "next/link";
 import DayCell from "@/app/components/DayCell";
+import { getTodayString } from "@/app/lib/today";
+export const dynamic = "force-dynamic";
 
 type Props = {
   params: Promise<{ year: string; month: string; day: string }>;
@@ -27,6 +28,7 @@ export default async function WeekPage({ params }: Props) {
   const weekdays = ["日", "月", "火", "水", "木", "金", "土"];
   const prevWeek = subWeeks(baseDay, 1);
   const nextWeek = addWeeks(baseDay, 1);
+  const today = getTodayString();
 
   return (
     <div className="p-4">
@@ -63,7 +65,7 @@ export default async function WeekPage({ params }: Props) {
           <DayCell
             key={date.toISOString()}
             date={format(date, "yyyy-MM-dd")}
-            isToday={isToday(date)}
+            isToday={format(date, "yyyy-MM-dd") === today}
             view="week"
             weekday={weekdays[index]}
           />

@@ -5,13 +5,15 @@ import {
   endOfWeek,
   format,
   isSameMonth,
-  isToday,
+  parseISO,
   startOfMonth,
   startOfWeek,
   subMonths,
 } from "date-fns";
 import Link from "next/link";
 import DayCell from "@/app/components/DayCell";
+import { getTodayString } from "@/app/lib/today";
+export const dynamic = "force-dynamic";
 
 type Props = {
   params: Promise<{ year: string; month: string }>;
@@ -30,7 +32,9 @@ export default async function MonthPage({ params }: Props) {
   const weekdays = ["日", "月", "火", "水", "木", "金", "土"];
   const prevMonth = subMonths(firstDay, 1);
   const nextMonth = addMonths(firstDay, 1);
-  const weekTarget = isSameMonth(new Date(), firstDay) ? new Date() : firstDay;
+  const today = getTodayString();
+  const todayDate = parseISO(today);
+  const weekTarget = isSameMonth(todayDate, firstDay) ? todayDate : firstDay;
 
   return (
     <div className="p-4">
@@ -74,7 +78,7 @@ export default async function MonthPage({ params }: Props) {
           <DayCell
             key={day.toISOString()}
             date={format(day, "yyyy-MM-dd")}
-            isToday={isToday(day)}
+            isToday={format(day, "yyyy-MM-dd") === today}
             isOtherMonth={!isSameMonth(day, firstDay)}
             view="month"
           />

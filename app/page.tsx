@@ -1,11 +1,10 @@
 import { redirect } from "next/navigation";
+import { getTodayString } from "./lib/today";
 
 export const dynamic = "force-dynamic";
 
 export default function Home() {
-  const today = new Date();
-  const year = today.getFullYear();
-  const month = today.getMonth() + 1;
+  const [year, month] = getTodayString().split("-");
 
-  redirect(`/month/${year}/${month}`);
+  redirect(`/month/${year}/${Number(month)}`);
 }
