@@ -15,7 +15,7 @@ export default function EventModal({ date, onClose, event }: Props) {
   const [title, setTitle] = useState(event ? event.title : "");
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-pink-200/50   ">
+    <div className="fixed inset-0 z-50 flex items-center justify-center bg-pink-200/50">
       <form
         onSubmit={(e) => {
           e.preventDefault();
@@ -49,7 +49,7 @@ export default function EventModal({ date, onClose, event }: Props) {
                 deleteEvent(event.id);
                 onClose();
               }}
-              className="rounded bg-red-600 px-3 py-1 text-white"
+              className="mr-auto rounded bg-red-600 px-3 py-1 text-white"
             >
               削除
             </button>
