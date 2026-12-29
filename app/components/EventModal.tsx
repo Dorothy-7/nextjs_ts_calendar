@@ -15,7 +15,7 @@ export default function EventModal({ date, onClose, event }: Props) {
   const [title, setTitle] = useState(event ? event.title : "");
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-amber-300/40">
+    <div className="fixed inset-0 z-50 flex items-center justify-center bg-pink-200/50   ">
       <form
         onSubmit={(e) => {
           e.preventDefault();
@@ -41,19 +41,20 @@ export default function EventModal({ date, onClose, event }: Props) {
           aria-label="タイトル"
           className="mb-4 w-full rounded border px-2 py-1"
         />
-        {event && (
-          <button
-            type="button"
-            onClick={() => {
-              deleteEvent(event.id);
-              onClose();
-            }}
-            className="rounded bg-red-600 px-3 py-1 text-white"
-          >
-            削除
-          </button>
-        )}
         <div className="flex justify-end gap-2">
+          {event && (
+            <button
+              type="button"
+              onClick={() => {
+                deleteEvent(event.id);
+                onClose();
+              }}
+              className="rounded bg-red-600 px-3 py-1 text-white"
+            >
+              削除
+            </button>
+          )}
+
           <button
             type="button"
             onClick={onClose}
