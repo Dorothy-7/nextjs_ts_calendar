@@ -63,7 +63,7 @@ export default function EventModal({ date, onClose, event }: Props) {
           </button>
           <button
             type="submit"
-            className="rounded bg-blue-600 px-3 py-1 text-white"
+            className="rounded bg-pink-500 px-3 py-1 text-white"
           >
             保存
           </button>

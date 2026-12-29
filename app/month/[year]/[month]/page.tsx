@@ -37,7 +37,7 @@ export default async function MonthPage({ params }: Props) {
       <div className="mb-4 flex items-center gap-4">
         <Link
           href={`/month/${format(prevMonth, "yyyy/M")}`}
-          className="text-blue-500 rounded border px-3 py-1"
+          className="text-pink-600 rounded border px-3 py-1"
         >
           ＜
         </Link>
@@ -47,18 +47,18 @@ export default async function MonthPage({ params }: Props) {
 
         <Link
           href={`/month/${format(nextMonth, "yyyy/M")}`}
-          className="text-blue-500 rounded border px-3 py-1"
+          className="text-pink-600 rounded border px-3 py-1"
         >
           ＞
         </Link>
 
         <div className="ml-auto flex gap-2">
-          <span className="rounded border bg-blue-600 px-3 py-1 text-white">
+          <span className="rounded border bg-pink-500 px-3 py-1 text-white">
             月
           </span>
           <Link
             href={`/week/${format(weekTarget, "yyyy/M/d")}`}
-            className="rounded border px-3 py-1 text-blue-500"
+            className="rounded border px-3 py-1 text-pink-600"
           >
             週
           </Link>

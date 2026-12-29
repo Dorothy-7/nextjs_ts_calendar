@@ -33,14 +33,14 @@ export default async function WeekPage({ params }: Props) {
       <div className="mb-4 flex items-center gap-4">
         <Link
           href={`/week/${format(prevWeek, "yyyy/M/d")}`}
-          className="rounded border px-3 py-1 text-blue-500"
+          className="rounded border px-3 py-1 text-pink-600"
         >
           ＜
         </Link>
         <h1 className="text-2xl">{format(baseDay, "yyyy年M月")}</h1>
         <Link
           href={`/week/${format(nextWeek, "yyyy/M/d")}`}
-          className="rounded border px-3 py-1 text-blue-500"
+          className="rounded border px-3 py-1 text-pink-600"
         >
           ＞
         </Link>
@@ -48,11 +48,11 @@ export default async function WeekPage({ params }: Props) {
         <div className="ml-auto flex gap-2">
           <Link
             href={`/month/${format(baseDay, "yyyy/M")}`}
-            className="rounded border px-3 py-1 text-blue-500"
+            className="rounded border px-3 py-1 text-pink-600"
           >
             月
           </Link>
-          <span className="rounded border bg-blue-600 px-3 py-1 text-white">
+          <span className="rounded border bg-pink-500 px-3 py-1 text-white">
             週
           </span>
         </div>

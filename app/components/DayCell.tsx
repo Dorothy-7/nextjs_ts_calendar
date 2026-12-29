@@ -42,7 +42,7 @@ export default function DayCell({
         <span
           className={
             isToday
-              ? "inline-flex h-7 w-7 items-center justify-center rounded-full bg-blue-600 text-white"
+              ? "inline-flex h-7 w-7 items-center justify-center rounded-full bg-pink-500 text-white"
               : ""
           }
         >
@@ -56,7 +56,7 @@ export default function DayCell({
             <button
               type="button"
               onClick={() => setEditingEvent(event)}
-              className="block w-full truncate rounded bg-blue-100 px-1 text-left text-sm text-blue-900"
+              className="block w-full truncate rounded bg-orange-100 px-1 text-left text-sm text-orange-900"
             >
               {event.title}
             </button>
