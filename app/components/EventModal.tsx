@@ -2,29 +2,34 @@
 
 import { format, parseISO } from "date-fns";
 import { useState } from "react";
-import { useEvents } from "../EventsProvider";
+import { type CalendarEvent, useEvents } from "../EventsProvider";
 
 type Props = {
   date: string;
   onClose: () => void;
+  event?: CalendarEvent;
 };
 
-export default function EventModal({ date, onClose }: Props) {
-  const { addEvent } = useEvents();
-  const [title, setTitle] = useState("");
+export default function EventModal({ date, onClose, event }: Props) {
+  const { addEvent, updateEvent, deleteEvent } = useEvents();
+  const [title, setTitle] = useState(event ? event.title : "");
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-amber-300">
+    <div className="fixed inset-0 z-50 flex items-center justify-center bg-amber-300/40 ">
       <form
         onSubmit={(e) => {
           e.preventDefault();
           if (title.trim() === "") return;
-          addEvent(title.trim(), date);
+          if (event) {
+            updateEvent(event.id, title.trim());
+          } else {
+            addEvent(title.trim(), date);
+          }
           onClose();
         }}
         className="w-80 rounded bg-white p-4 text-black"
       >
-        <h2 className="mb-1 text-lg">予定を作成</h2>
+        <h2 className="mb-1 text-lg">{event ? "予定を編集" : "予定を作成"}</h2>
         <p className="mb-3 text-sm text-gray-600">
           {format(parseISO(date), "yyyy年M月d日")}
         </p>
@@ -36,6 +41,18 @@ export default function EventModal({ date, onClose }: Props) {
           aria-label="タイトル"
           className="mb-4 w-full rounded border px-2 py-1"
         />
+        {event && (
+          <button
+            type="button"
+            onClick={() => {
+              deleteEvent(event.id);
+              onClose();
+            }}
+            className="rounded bg-red-600 px-3 py-1 text-white"
+          >
+            削除
+          </button>
+        )}
         <div className="flex justify-end gap-2">
           <button
             type="button"
